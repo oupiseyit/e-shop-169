@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Custom CSS Variables for Theme System */
+:root {
+    /* Light theme colors */
+    --bg-primary: #FDFDFC;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #F8F9FA;
+    --bg-accent: #E9ECEF;
+    
+    --text-primary: #1b1b18;
+    --text-secondary: #706f6c;
+    --text-tertiary: #868E96;
+    --text-accent: #F53003;
+    
+    --border-primary: #e3e3e0;
+    --border-secondary: #19140035;
+    --border-hover: #1915014a;
+    
+    --shadow-light: 0px 0px 1px 0px rgba(0,0,0,0.03), 0px 1px 2px 0px rgba(0,0,0,0.06);
+    --shadow-medium: 0px 4px 6px -1px rgba(0,0,0,0.1), 0px 2px 4px -1px rgba(0,0,0,0.06);
+    
+    /* Theme transition duration */
+    --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+    /* Dark theme colors */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #161615;
+    --bg-tertiary: #1C1C1A;
+    --bg-accent: #3E3E3A;
+    
+    --text-primary: #EDEDEC;
+    --text-secondary: #A1A09A;
+    --text-tertiary: #6B7280;
+    --text-accent: #FF4433;
+    
+    --border-primary: #3E3E3A;
+    --border-secondary: #fffaed2d;
+    --border-hover: #62605b;
+    
+    --shadow-light: 0px 0px 1px 0px rgba(255,255,255,0.03), 0px 1px 2px 0px rgba(255,255,255,0.06);
+    --shadow-medium: 0px 4px 6px -1px rgba(0,0,0,0.3), 0px 2px 4px -1px rgba(0,0,0,0.2);
+}
+
+/* Smooth transitions for theme changes */
+* {
+    transition: var(--theme-transition);
+}
+
+/* Custom utility classes */
+.theme-bg-primary {
+    background-color: var(--bg-primary);
+}
+
+.theme-bg-secondary {
+    background-color: var(--bg-secondary);
+}
+
+.theme-bg-tertiary {
+    background-color: var(--bg-tertiary);
+}
+
+.theme-bg-accent {
+    background-color: var(--bg-accent);
+}
+
+.theme-text-primary {
+    color: var(--text-primary);
+}
+
+.theme-text-secondary {
+    color: var(--text-secondary);
+}
+
+.theme-text-tertiary {
+    color: var(--text-tertiary);
+}
+
+.theme-text-accent {
+    color: var(--text-accent);
+}
+
+.theme-border-primary {
+    border-color: var(--border-primary);
+}
+
+.theme-border-secondary {
+    border-color: var(--border-secondary);
+}
+
+.theme-shadow-light {
+    box-shadow: var(--shadow-light);
+}
+
+.theme-shadow-medium {
+    box-shadow: var(--shadow-medium);
+}
+
+/* Theme toggle button styles */
+.theme-toggle {
+    @apply relative inline-flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-300;
+    background-color: var(--bg-secondary);
+    border-color: var(--border-primary);
+    color: var(--text-primary);
+}
+
+.theme-toggle:hover {
+    border-color: var(--border-hover);
+    transform: scale(1.05);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle svg {
+    @apply w-5 h-5 transition-all duration-300;
+}
+
+/* Smooth fade animation for theme toggle icons */
+.theme-toggle .theme-icon {
+    @apply absolute inset-0 flex items-center justify-center transition-all duration-300;
+}
+
+.theme-toggle .theme-icon.hidden {
+    @apply opacity-0 scale-75;
+}
+
+.theme-toggle .theme-icon:not(.hidden) {
+    @apply opacity-100 scale-100;
+}
+
+/* Loading state styles */
+.theme-loading {
+    @apply animate-pulse;
+}
+
+/* Focus styles for accessibility */
+.theme-toggle:focus {
+    @apply outline-none ring-2 ring-offset-2;
+    ring-color: var(--text-accent);
+    ring-offset-color: var(--bg-primary);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation-duration: 0.01s !important;
+    }
+}
+
+/* Custom scrollbar for dark theme */
+.dark::-webkit-scrollbar {
+    width: 8px;
+}
+
+.dark::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+}
+
+.dark::-webkit-scrollbar-thumb {
+    background: var(--bg-accent);
+    border-radius: 4px;
+}
+
+.dark::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
